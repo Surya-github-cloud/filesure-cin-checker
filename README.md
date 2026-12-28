@@ -4,7 +4,7 @@ Paste a list of Corporate Identity Numbers (CINs) and LLP Identification Numbers
 
 Built as the FileSure AI Builder Internship take-home project, designed as if it were going live on filesure.in.
 
-- **Live:** _(add the Vercel URL here after deploying — see "Deploying" below)_
+- **Live:** [filesure-cin-checker-alpha.vercel.app](https://filesure-cin-checker-alpha.vercel.app/) — public, no sign-in
 - **Code:** [github.com/Surya-github-cloud/filesure-cin-checker](https://github.com/Surya-github-cloud/filesure-cin-checker) — plain HTML, CSS and JavaScript; no build step, no dependencies
 - **Design:** uses FileSure's design tokens, Geist / Geist Mono fonts and logo, copied into `tokens.css` and `assets/`
 
@@ -44,7 +44,7 @@ npm test           # 46 unit tests, no dependencies
 2. Read the results on the right (or below, on a phone). Each card shows a status badge, the coloured block strip, a plain-English reading, key facts, errors, a suggestion and small notes.
 3. Click **Use this** to apply a suggested fix, **Copy valid** to copy every valid code, or **Download CSV** for the full table.
 
-**Deploying (Vercel):** import the GitHub repository at [vercel.com/new](https://vercel.com/new) — no framework, no build command, no output directory; Vercel serves the repository root as static files. From a terminal where Vercel CLI is logged in, `vercel --prod` from this folder does the same.
+**Deploying (Vercel):** the repository is connected to the Vercel project `filesure-cin-checker`, so pushes to `main` deploy to production. To set it up from scratch, import the GitHub repository at [vercel.com/new](https://vercel.com/new) — no framework, no build command, no output directory; Vercel serves the repository root as static files.
 
 ---
 
@@ -248,7 +248,7 @@ More detail, including the full conversation, is in [`ai-chats/`](ai-chats/READM
 
 ## Submission checklist
 
-- [ ] Live link, public, no sign-in — Vercel URL to be added at the top once deployed
+- [x] Live link, public, no sign-in — [filesure-cin-checker-alpha.vercel.app](https://filesure-cin-checker-alpha.vercel.app/)
 - [x] Public GitHub repository with all code and `index.html` at the root — [Surya-github-cloud/filesure-cin-checker](https://github.com/Surya-github-cloud/filesure-cin-checker)
 - [ ] Real, unedited AI chat exports (share links **and** Markdown files) in [`ai-chats/`](ai-chats/README.md)
 - [ ] 5–10 minute unscripted video: screen + camera, using the tool, explaining the build and the AI corrections above
