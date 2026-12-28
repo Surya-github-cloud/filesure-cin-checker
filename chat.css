@@ -68,17 +68,25 @@
   display: block;
 }
 
-/* ---- Scrim (phones only) -------------------------------------------------- */
+/* ---- Scrim (covers background when chat is open) ------------------------- */
 
 .chat-scrim {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 65;
+  background: transparent;
 }
 
-.chat-widget.is-open .chat-scrim {
-  display: block;
+@media (max-width: 640px) {
+  .chat-widget.is-open .chat-scrim {
+    display: block;
+  }
+}
+
+/* Drag handle: visible only in the mobile drawer. */
+.chat-drawer-handle {
+  display: none;
 }
 
 /* ---- Panel --------------------------------------------------------------- */
@@ -87,7 +95,7 @@
   position: fixed;
   right: 24px;
   bottom: calc(var(--dock-lift, 60px) + 20px);
-  z-index: 60;
+  z-index: 70;
   display: flex;
   flex-direction: column;
   width: min(384px, calc(100vw - 32px));
@@ -581,7 +589,7 @@
   color: var(--text-muted);
 }
 
-/* ---- Phones: full-screen drawer ----------------------------------------------- */
+/* ---- Phones: near-full-screen drawer ------------------------------------- */
 
 @media (max-width: 640px) {
   .chat-launcher {
@@ -589,149 +597,114 @@
     bottom: 16px;
     width: 48px;
     height: 48px;
+    z-index: 110;
   }
 
-  /* Drawer background overlay - closes drawer on click/touch */
-  .chat-drawer-overlay {
-    position: fixed;
-    inset: 0;
+  /* Scrim covers the page behind the drawer; tapping it closes the chat. */
+  .chat-scrim {
     z-index: 90;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(2px);
-    display: none;
-    align-items: center;
-    justify-content: center;
+    background: rgba(16, 24, 40, 0.34);
   }
 
-  .chat-drawer-overlay.is-open {
-    display: flex;
-  }
-
-  .chat-drawer-overlay:hover,
-  .chat-drawer-overlay:active {
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  /* Drag handle */
   .chat-drawer-handle {
-    width: 40px;
-    height: 8px;
-    background: var(--border);
-    border-radius: 4px 4px 0 0;
-    margin: auto;
-    margin-top: 12px;
-    transition: background var(--motion-hover) var(--ease-out);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 10px 0 2px;
+    background: var(--surface-1);
+    border-bottom: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+  .chat-drawer-handle span {
+    width: 42px;
+    height: 5px;
+    border-radius: 999px;
+    background: #c9ced6;
+  }
+  :root[data-theme="dark"] .chat-drawer-handle span {
+    background: #4d5968;
   }
 
-  .chat-drawer-overlay.is-open .chat-drawer-handle {
-    background: var(--lavender-400);
-  }
-
-  /* Drawer itself */
-  .chat-drawer {
-    position: fixed;
-    bottom: 0;
+  .chat-panel {
     left: 0;
     right: 0;
+    bottom: 0;
+    top: max(10px, env(safe-area-inset-top));
     width: 100%;
-    max-width: 100%;
-    height: 100dvh;
-    max-height: calc(100dvh - env(safe-area-inset-bottom));
-    background: var(--neutral-0);
-    color: var(--text-primary);
+    max-width: none;
+    height: auto;
+    max-height: none;
     border-radius: 20px 20px 0 0;
+    border: 0;
     z-index: 100;
-    overflow: hidden;
-    box-shadow: var(--shadow-messenger);
-    display: flex;
-    flex-direction: column;
-    transition: transform var(--motion-messenger-open) var(--ease-messenger-open);
     transform: translateY(100%);
+    opacity: 1;
+    transform-origin: bottom center;
+    transition: transform 260ms var(--ease-messenger-open);
   }
 
-  .chat-drawer.is-open {
+  .chat-panel.is-open {
     transform: translateY(0);
   }
 
-  /* Fixed header */
-  .chat-drawer .chat-head {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-1);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    flex-shrink: 0;
-  }
-
-  .chat-drawer .chat-head .icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: var(--lavender-200);
-    color: var(--lavender-600);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .chat-drawer .chat-head h2 {
-    margin: 0;
-    font: var(--ts-title-semibold);
-    letter-spacing: -0.01em;
-  }
-
-  .chat-drawer .chat-head .close-btn {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: 15px;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .chat-drawer .chat-head .close-btn:hover {
-    background: var(--surface-3);
-    color: var(--text-primary);
-  }
-
-  /* Chat body - takes remaining space */
-  .chat-drawer .chat-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px;
-    width: 100%;
-  }
-
-  /* Input stays fixed at bottom */
-  .chat-drawer .chat-composer {
-    position: fixed;
-    bottom: env(safe-area-inset-bottom);
-    left: 0;
-    right: 0;
-    background: var(--surface-1);
-    border-top: 1px solid var(--border);
-    z-index: 100;
-    padding: 12px 14px;
-    width: 100%;
-  }
-
-  .chat-drawer.is-open .chat-launcher {
+  /* Hide launcher while the drawer is open so it doesn't sit over the UI. */
+  .chat-widget.is-open .chat-launcher {
     opacity: 0;
     pointer-events: none;
   }
 
-  .chat-launcher {
-    display: none;
+  .chat-head {
+    flex: 0 0 auto;
+    padding: 10px 16px 12px;
   }
+
+  .chat-tabs {
+    flex: 0 0 auto;
+  }
+
+  /* The body fills the remaining space and scrolls independently. */
+  .chat-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px;
+  }
+
+  .chat-tabpanel {
+    min-height: 100%;
+  }
+
+  /* Let the messages list grow with the drawer instead of capping at 320px. */
+  .chat-messages {
+    max-height: none;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  /* Keep the composer pinned at the bottom, above the keyboard/safe area. */
+  .chat-composer {
+    flex: 0 0 auto;
+    padding: 10px 16px 10px;
+    background: var(--neutral-0);
+  }
+
+  .chat-input {
+    font-size: 16px; /* prevents iOS zoom-on-focus */
+  }
+
+  .chat-hint {
+    flex: 0 0 auto;
+    padding: 6px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--neutral-0);
+  }
+}
+
+/* When the mobile drawer is open, lock background page scroll. */
+body.chat-open {
+  overflow: hidden;
 }
 
 /* Dark theme: the send button keeps a brand purple but with ink text. */

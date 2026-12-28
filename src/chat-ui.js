@@ -281,6 +281,26 @@ const panel = document.getElementById('chat-panel');
 const widget = document.getElementById('chat-widget');
 const launcher = document.getElementById('chat-launcher');
 
+function isMobileChat() {
+  return window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+}
+
+function setBodyScrollLocked(locked) {
+  document.body.classList.toggle('chat-open', locked);
+}
+
+function syncViewport() {
+  if (!panel) return;
+  if (!isMobileChat() || !state.open) {
+    panel.style.bottom = '';
+    return;
+  }
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+  panel.style.bottom = offset > 0 ? `${offset}px` : '';
+}
+
 function updateLauncher() {
   launcher.setAttribute('aria-expanded', String(state.open));
   launcher.setAttribute('aria-label', state.open ? 'Close the checker assistant' : 'Open the checker assistant');
@@ -291,13 +311,19 @@ function openChat() {
   state.open = true;
   widget.classList.add('is-open');
   panel.hidden = false;
+  const scrim = document.getElementById('chat-scrim');
+  if (scrim) scrim.hidden = false;
   requestAnimationFrame(() => panel.classList.add('is-open'));
   updateLauncher();
+  if (isMobileChat()) setBodyScrollLocked(true);
   switchTab(state.tab || 'home');
-  if (window.matchMedia && window.matchMedia('(min-width: 641px)').matches) {
+  syncViewport();
+  if (!isMobileChat()) {
     document.getElementById('chat-input').focus();
   } else {
-    document.getElementById('chat-close').focus();
+    // Keep focus on close control; focusing the textarea would pop the keyboard
+    // immediately on open. The user can tap the composer when ready.
+    document.getElementById('chat-close').focus({ preventScroll: true });
   }
 }
 
@@ -306,12 +332,17 @@ function closeChat(options = {}) {
   state.open = false;
   widget.classList.remove('is-open');
   panel.classList.remove('is-open');
+  setBodyScrollLocked(false);
+  panel.style.bottom = '';
   const finish = () => {
     panel.hidden = true;
+    const scrim = document.getElementById('chat-scrim');
+    if (scrim) scrim.hidden = true;
+    panel.style.transform = '';
     if (options.focus !== false) launcher.focus({ preventScroll: true });
   };
-  // Match the panel's close transition (120–140 ms), then unmount.
-  window.setTimeout(finish, 180);
+  // Match the panel's close transition (desktop ~140ms, mobile 260ms).
+  window.setTimeout(finish, isMobileChat() ? 280 : 180);
   updateLauncher();
 }
 
@@ -448,27 +479,73 @@ function init() {
   const closeBtn = document.getElementById('chat-close');
   if (closeBtn) closeBtn.addEventListener('click', closeChat);
 
-  // Scrim (phones).
+  // Scrim covers the page on mobile; clicking it closes the chat.
   const scrim = document.getElementById('chat-scrim');
-  if (scrim) scrim.addEventListener('click', closeChat);
+  if (scrim) scrim.addEventListener('click', () => closeChat());
 
-  // Drawer overlay (mobile full-screen chat drawer).
-  const drawerOverlay = document.querySelector('.chat-drawer-overlay');
-  if (drawerOverlay) {
-    drawerOverlay.addEventListener('click', () => {
-      const drawer = document.querySelector('.chat-drawer');
-      if (drawer) {
-        drawer.classList.remove('is-open');
-        drawerOverlay.classList.remove('is-open');
-        // Show launcher again after drawer closes
-        const launcher = document.querySelector('.chat-launcher');
-        if (launcher) {
-          launcher.style.display = 'block';
-          setTimeout(() => { launcher.style.opacity = ''; launcher.style.pointerEvents = ''; }, 300);
-        }
+  // Mobile drawer: drag the handle/header down to dismiss, drag up to keep open.
+  const handle = document.getElementById('chat-drawer-handle');
+  const dragTargets = [handle, document.querySelector('.chat-head')].filter(Boolean);
+  if (dragTargets.length > 0) {
+    let startY = 0;
+    let deltaY = 0;
+    let dragging = false;
+
+    const onMove = (event) => {
+      if (!dragging) return;
+      const y = event.touches ? event.touches[0].clientY : event.clientY;
+      deltaY = Math.max(0, y - startY);
+      panel.style.transition = 'none';
+      panel.style.transform = `translateY(${deltaY}px)`;
+    };
+
+    const onEnd = () => {
+      if (!dragging) return;
+      dragging = false;
+      panel.style.transition = '';
+      const shouldClose = deltaY > 120;
+      panel.style.transform = '';
+      if (shouldClose) closeChat();
+      deltaY = 0;
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onEnd);
+      window.removeEventListener('pointercancel', onEnd);
+    };
+
+    const onStart = (event) => {
+      if (!isMobileChat() || !state.open) return;
+      // Don't hijack clicks on the close button.
+      if (event.target.closest && event.target.closest('#chat-close')) return;
+      dragging = true;
+      startY = event.touches ? event.touches[0].clientY : event.clientY;
+      deltaY = 0;
+      const target = event.currentTarget;
+      if (event.pointerId !== undefined && target && target.setPointerCapture) {
+        try { target.setPointerCapture(event.pointerId); } catch (_) { /* noop */ }
       }
-    });
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onEnd);
+      window.addEventListener('pointercancel', onEnd);
+    };
+
+    for (const target of dragTargets) target.addEventListener('pointerdown', onStart);
   }
+
+  // Keep the mobile drawer above the on-screen keyboard.
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewport);
+    window.visualViewport.addEventListener('scroll', syncViewport);
+  }
+  window.addEventListener('resize', () => {
+    if (!state.open) return;
+    if (!isMobileChat()) {
+      setBodyScrollLocked(false);
+      panel.style.bottom = '';
+    } else {
+      setBodyScrollLocked(true);
+      syncViewport();
+    }
+  });
 
   // Esc closes.
   document.addEventListener('keydown', (event) => {

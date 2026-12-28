@@ -1426,14 +1426,6 @@ a {
   }
 }
 
-/* Mobile: header MCA lookup touch target */
-@media (max-width: 640px) {
-  .nav-link.nav-ext {
-    min-height: 44px;
-    padding: 12px 16px;
-    font-size: var(--ts-body);
-  }
-}
 .footer-bottom p {
   margin: 0;
   max-width: 560px;
@@ -1662,8 +1654,27 @@ a {
 }
 
 @media (max-width: 640px) {
+  .header-bar {
+    height: auto;
+    min-height: 60px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .header-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .nav-link {
+    min-height: 44px;
+    padding: 10px 10px;
+    font-size: 13px;
+  }
   .nav-ext {
-    display: none;
+    display: inline-flex;
   }
 }
 
