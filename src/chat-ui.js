@@ -452,6 +452,24 @@ function init() {
   const scrim = document.getElementById('chat-scrim');
   if (scrim) scrim.addEventListener('click', closeChat);
 
+  // Drawer overlay (mobile full-screen chat drawer).
+  const drawerOverlay = document.querySelector('.chat-drawer-overlay');
+  if (drawerOverlay) {
+    drawerOverlay.addEventListener('click', () => {
+      const drawer = document.querySelector('.chat-drawer');
+      if (drawer) {
+        drawer.classList.remove('is-open');
+        drawerOverlay.classList.remove('is-open');
+        // Show launcher again after drawer closes
+        const launcher = document.querySelector('.chat-launcher');
+        if (launcher) {
+          launcher.style.display = 'block';
+          setTimeout(() => { launcher.style.opacity = ''; launcher.style.pointerEvents = ''; }, 300);
+        }
+      }
+    });
+  }
+
   // Esc closes.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.open) closeChat();

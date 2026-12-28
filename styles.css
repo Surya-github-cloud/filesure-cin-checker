@@ -1399,6 +1399,41 @@ a {
   padding-top: 20px;
   border-top: 1px solid var(--ink-line-faint);
 }
+
+/* Mobile: footer columns stack on small screens */
+@media (max-width: 640px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-col {
+    margin-bottom: 24px;
+  }
+  .footer-col:last-child {
+    margin-bottom: 0;
+  }
+  .footer-col h2 {
+    margin-bottom: 12px;
+  }
+  .footer-col a {
+    min-height: 44px;
+    padding: 12px;
+    font-size: var(--ts-body);
+  }
+  .footer-col a svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Mobile: header MCA lookup touch target */
+@media (max-width: 640px) {
+  .nav-link.nav-ext {
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: var(--ts-body);
+  }
+}
 .footer-bottom p {
   margin: 0;
   max-width: 560px;
