@@ -429,6 +429,14 @@ function init() {
       else if (event.key === 'End') next = TABS.length - 1;
       switchTab(TABS[next]);
     });
+    // --- NEW: click each tab to switch ---
+    const tabBtns = document.querySelectorAll('.chat-tab');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('id').replace('chat-tab-', '');
+        if (TABS.includes(id)) switchTab(id);
+      });
+    });
   }
 
   // Launcher toggles.
