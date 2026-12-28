@@ -1,0 +1,224 @@
+/* ==========================================================================
+   FileSure CIN Checker — dark theme + theme toggle
+   Loaded after styles.css. Every rule here is scoped to
+   :root[data-theme="dark"], so the light theme stays exactly as designed.
+   ========================================================================== */
+
+/* ---- Theme toggle button (sits in the header, left of "Format guide") ---- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  transition:
+    background var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out),
+    transform var(--motion-press) var(--ease-out);
+}
+.theme-toggle:hover {
+  background: var(--lavender-hover-bg);
+  color: var(--text-primary);
+}
+.theme-toggle:active {
+  transform: scale(var(--press-scale));
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---- Tokens ------------------------------------------------------------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand: lavender, lifted so it reads on dark surfaces */
+  --lavender-200: #2b2233;
+  --lavender-300: #3b2d47;
+  --lavender-400: #5d4670;
+  --lavender-500: #c188d3;
+  --lavender-600: #d9a9e6;
+  --lavender-tint: #2a1c2f;
+  --lavender-disabled: #4a3555;
+  --lavender-hover-bg: #261d2e;
+
+  /* Rust / warning */
+  --rust-200: #33261a;
+  --rust-300: #3a2a1c;
+  --rust-dot: #f59e42;
+  --rust-500: #f2aa63;
+  --rust-600: #f7bd82;
+  --rust-tint: #2f2217;
+
+  /* Text */
+  --text-primary: #e9eef4;
+  --text-secondary: #b9c2cd;
+  --text-muted: #9099a6;
+  --text-faint: #8d96a3;
+  --text-hint: #7a8492;
+  --text-body: #cbd3dd;
+  --text-note: #8f98a6;
+  --text-quiet: #7d8794;
+  --text-dim: #98a2b0;
+  --neutral-0: #18212d;
+
+  /* Surfaces and lines */
+  --bg: #0d1218;
+  --surface-1: #121922;
+  --surface-2: #1c2532;
+  --surface-3: #222d3c;
+  --border: #2a3543;
+  --border-input: #3b485a;
+
+  /* Status */
+  --success-500: #3ecf82;
+  --success-tint: #12291e;
+  --success-200: #1e4d35;
+  --success-ink: #79e3a5;
+  --error-500: #f87171;
+  --error-tint: #2e1618;
+  --error-border: #64292d;
+  --warning-500: #f59e42;
+  --warning-tint: #33261a;
+
+  /* Footer band: a shade deeper than the page */
+  --ink-bg: #070a0e;
+
+  /* Local tokens defined in styles.css */
+  --rail-error: #f87171;
+  --error-ink: #ff9a9a;
+  --fix-bg: #7b4a8a;
+  --fix-bg-hover: #8e58a0;
+
+  /* Shadows on dark surfaces */
+  --shadow-card: 0 2px 20px 0 rgba(0, 0, 0, 0.25);
+  --shadow-pop: 0 8px 28px 0 rgba(0, 0, 0, 0.45);
+  --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-messenger:
+    0 0 0 1px var(--border), 0 2px 8px rgba(0, 0, 0, 0.35), 0 12px 48px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Component adjustments for colours hard-coded in styles.css ---------- */
+
+:root[data-theme="dark"] ::selection {
+  background: var(--lavender-300);
+  color: var(--text-primary);
+}
+
+/* --neutral-0 is both a surface and, in two places, text on a coloured
+   button. In dark mode it is a dark surface, so those two keep white text. */
+:root[data-theme="dark"] .skip-link,
+:root[data-theme="dark"] .btn-fix {
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .hero {
+  background:
+    radial-gradient(820px 320px at 50% -140px, rgba(168, 96, 185, 0.28) 0%, rgba(13, 18, 24, 0) 72%),
+    linear-gradient(180deg, #101622 0%, #0d1218 78%);
+}
+
+:root[data-theme="dark"] .eyebrow {
+  border-color: #3b2d48;
+  background: rgba(24, 33, 45, 0.72);
+  color: var(--lavender-600);
+}
+
+:root[data-theme="dark"] .workbench {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 22px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .input {
+  background: #131b25;
+}
+:root[data-theme="dark"] .input::placeholder {
+  color: #6c7888;
+}
+:root[data-theme="dark"] .input:hover {
+  border-color: #4c5b6f;
+}
+
+:root[data-theme="dark"] .btn-soft:hover:not(:disabled) {
+  color: #f2dcf8;
+}
+
+:root[data-theme="dark"] .results-toolbar {
+  background: var(--surface-1);
+}
+
+:root[data-theme="dark"] .results-panel {
+  background: var(--surface-1);
+}
+
+:root[data-theme="dark"] .sum-dot {
+  color: var(--text-muted);
+}
+:root[data-theme="dark"] .sum-item.is-zero i {
+  background: var(--surface-3);
+}
+
+:root[data-theme="dark"] .filters {
+  background: #1c2632;
+}
+:root[data-theme="dark"] .filter[aria-pressed="true"] {
+  background: #2c3949;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="dark"] .filter-count {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .empty-chip {
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .result {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .badge-warn {
+  box-shadow: inset 0 0 0 1px #6a4a22;
+}
+
+:root[data-theme="dark"] .facts {
+  border-top-color: #2e3948;
+}
+
+:root[data-theme="dark"] .suggestion {
+  background: #241b2c;
+}
+
+:root[data-theme="dark"] .note::before {
+  background: var(--text-dim);
+}
+
+:root[data-theme="dark"] .list-empty {
+  background: rgba(24, 33, 45, 0.65);
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "diag4",
+    "width": 1440,
+    "height": 950,
+    "url": "http://localhost:4173/",
+    "steps": [
+      "document.getElementById('chat-launcher').click()",
+      "window.__q = (function(){const f=document.getElementById('chat-form');const i=document.getElementById('chat-input');i.value='L17110XX1973PLC019786';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return 'users='+document.querySelectorAll('#chat-messages-list .chat-msg-user').length})()",
+      "() => { const c=document.querySelector('#chat-messages-list .chat-chip'); if(!c) return 'no chip'; c.click(); return 'clicked'; }",
+      "window.__n = document.querySelectorAll('#chat-messages-list .chat-msg').length",
+      "window.__last = (function(){const m=document.querySelectorAll('#chat-messages-list .chat-msg-bot');return m.length? (m[m.length-1].querySelector('.chat-bubble')||{}).textContent.slice(0,70):'none'})();",
+      "window.__users2 = document.querySelectorAll('#chat-messages-list .chat-msg-user').length"
+    ],
+    "report": "JSON.stringify({q:window.__q,n:window.__n,last:window.__last,users2:window.__users2})"
+  }
+]

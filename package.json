@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Paste a list of CINs and LLPINs, get each one decoded and checked in your browser.",
   "scripts": {
-    "test": "node --test tests/checker.test.js",
+    "test": "node --test tests/checker.test.js tests/sheet.test.js tests/chatbot.test.js",
     "start": "node scripts/serve.mjs"
   }
 }

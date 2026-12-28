@@ -1,0 +1,19 @@
+[
+  {
+    "name": "chat-verify3",
+    "width": 1440,
+    "height": 950,
+    "url": "http://localhost:4173/",
+    "steps": [
+      "document.getElementById('chat-launcher').click()",
+      "window.__q = (function(){const f=document.getElementById('chat-form');const i=document.getElementById('chat-input');i.value='L17110XX1973PLC019786';f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return 'users='+document.querySelectorAll('#chat-messages-list .chat-msg-user').length})()",
+      "window.__b = (function(){const m=document.querySelectorAll('#chat-messages-list .chat-msg-bot');return m.length? (m[m.length-1].querySelector('.chat-bubble')||{}).textContent.slice(0,90):'none'})();",
+      "window.__c = document.querySelectorAll('#chat-messages-list .chat-chip').length",
+      "() => { const b=document.querySelectorAll('#chat-messages-list .chat-chip'); if(!b.length) return 'no chips'; b[b.length-1].click(); const m=document.querySelectorAll('#chat-messages-list .chat-msg-bot'); return 'bots='+m.length+' last='+(m.length?(m[m.length-1].querySelector('.chat-bubble')||{}).textContent.slice(0,60):'none'); }",
+      "window.__d = (function(){const m=document.querySelectorAll('#chat-messages-list .chat-msg-bot');return m.length? (m[m.length-1].querySelector('.chat-bubble')||{}).textContent.slice(0,90):'none'})();",
+      "() => { const b=document.querySelectorAll('#chat-messages-list .chat-msg-bot'); if(!b.length) return 'none'; const o=b[b.length-1].querySelector('[data-chat-open]'); if(!o) return 'no open btn'; o.click(); return 'clicked open'; }",
+      "window.__e = document.getElementById('input').value"
+    ],
+    "report": "JSON.stringify({q:window.__q,b:window.__b,c:window.__c,d:window.__d,e:window.__e})"
+  }
+]

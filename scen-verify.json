@@ -1,0 +1,20 @@
+[
+  {
+    "name": "verify",
+    "width": 1440,
+    "height": 950,
+    "url": "http://localhost:4173/",
+    "steps": [
+      "window.__r1 = ['theme-toggle','dropzone','file-input','import-status','chat-launcher','chat-panel'].map(id=>!!document.getElementById(id)).join(',')",
+      "(async()=>{const r=await fetch('/tests/fixtures/sample.xlsx');const b=await r.arrayBuffer();const dt=new DataTransfer();dt.items.add(new File([b],'sample.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const f=document.getElementById('file-input');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}))})()",
+      "(async()=>{await new Promise(r=>setTimeout(r,900));window.__r2 = document.getElementById('import-status').textContent.replace(/\\s+/g,' ').trim();return 'ok'})()",
+      "(async()=>{const r=await fetch('/tests/fixtures/rounded.xlsx');const b=await r.arrayBuffer();const dt=new DataTransfer();dt.items.add(new File([b],'rounded.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const f=document.getElementById('file-input');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}))})()",
+      "(async()=>{await new Promise(r=>setTimeout(r,900));window.__r3 = document.getElementById('import-status').textContent.replace(/\\s+/g,' ').trim();return 'ok'})()",
+      "(async()=>{const r=await fetch('/tests/fixtures/old.xls');const b=await r.arrayBuffer();const dt=new DataTransfer();dt.items.add(new File([b],'old.xls',{type:'application/vnd.ms-excel'}));const f=document.getElementById('file-input');f.files=dt.files;f.dispatchEvent(new Event('change',{bubbles:true}))})()",
+      "(async()=>{await new Promise(r=>setTimeout(r,300));window.__r4 = document.getElementById('import-status').textContent.replace(/\\s+/g,' ').trim();return 'ok'})()",
+      "window.__r5 = document.querySelectorAll('h1').length",
+      "window.__r6 = document.querySelector('#chat-messages-list .chat-chip') ? 'chips:' + document.querySelectorAll('#chat-messages-list .chat-chip').length : 'no chips'"
+    ],
+    "report": "JSON.stringify({r1:window.__r1,r2:window.__r2,r3:window.__r3,r4:window.__r4,r5:window.__r5,r6:window.__r6})"
+  }
+]

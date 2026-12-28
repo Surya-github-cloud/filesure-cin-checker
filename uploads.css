@@ -1,0 +1,228 @@
+/* ==========================================================================
+   FileSure CIN Checker — Excel / CSV drop zone + import status
+   New feature; the rest of the input panel is untouched.
+   ========================================================================== */
+
+.dropzone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 12px 8px 9px;
+  border: 1px dashed var(--border-input);
+  border-radius: var(--radius-field);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--motion-hover) var(--ease-out),
+    background var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out),
+    box-shadow var(--motion-hover) var(--ease-out);
+}
+.dropzone:hover {
+  border-color: var(--lavender-400);
+  background: var(--lavender-hover-bg);
+  color: var(--text-primary);
+}
+.dropzone.is-busy {
+  cursor: progress;
+}
+
+.dropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--lavender-200);
+  color: var(--lavender-600);
+  transition: background var(--motion-hover) var(--ease-out);
+}
+.dropzone-copy {
+  min-width: 0;
+  font: var(--ts-body);
+  font-size: 13px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.dropzone-browse {
+  color: var(--brand-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lavender-400);
+  text-underline-offset: 2px;
+}
+
+/* While a file is dragged over the page, the whole input panel says "here". */
+.input-panel.is-dragging {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+.input-panel.is-dragging .dropzone,
+.dropzone:focus-visible {
+  border-color: var(--brand);
+  border-style: solid;
+  background: var(--lavender-200);
+  color: var(--text-primary);
+}
+.input-panel.is-dragging .dropzone-icon {
+  background: var(--neutral-0);
+}
+
+/* ---- Import status ------------------------------------------------------- */
+
+.import-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-field);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font: var(--ts-caption);
+  line-height: 1.5;
+}
+.import-status.is-ok {
+  border-color: var(--success-200);
+  background: var(--success-tint);
+}
+.import-status.is-error {
+  border-color: var(--error-border);
+  background: var(--error-tint);
+}
+.import-status.is-reading {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.import-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.import-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0;
+}
+.import-badge svg {
+  width: 14px;
+  height: 14px;
+}
+.import-badge-ok {
+  color: var(--success-ink);
+}
+.import-badge-error {
+  color: var(--error-ink);
+}
+.import-badge-quiet {
+  color: var(--text-muted);
+}
+
+.import-text {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-primary);
+  font: var(--ts-caption);
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.import-text strong {
+  font-weight: 600;
+}
+.import-where {
+  color: var(--text-secondary);
+}
+
+.import-sub {
+  margin: 0 0 0 26px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.import-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 0 26px;
+  color: var(--rust-500);
+  font-size: 12.5px;
+  line-height: 18px;
+  text-wrap: pretty;
+}
+.import-warn svg {
+  flex: none;
+  margin-top: 2px;
+}
+.import-warn code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  margin-left: 26px;
+}
+.import-actions:empty {
+  display: none;
+}
+
+.import-select {
+  flex: 1 1 132px;
+  min-width: 0;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 6px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  background: var(--neutral-0);
+  color: var(--text-primary);
+  font: var(--ts-caption-medium);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.import-select:hover {
+  border-color: var(--lavender-400);
+}
+
+.import-spin {
+  animation: import-spin 0.8s linear infinite;
+}
+@keyframes import-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .dropzone {
+    min-height: 48px;
+  }
+  .import-select {
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .import-spin {
+    animation: none;
+  }
+}
