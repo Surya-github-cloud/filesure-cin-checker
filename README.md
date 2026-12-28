@@ -4,8 +4,8 @@ Paste a list of Corporate Identity Numbers (CINs) and LLP Identification Numbers
 
 Built as the FileSure AI Builder Internship take-home project, designed as if it were going live on filesure.in.
 
-- **Live:** _(Vercel URL — added after deployment)_
-- **Code:** this repository (plain HTML, CSS and JavaScript; no build step, no dependencies)
+- **Live:** _(add the Vercel URL here after deploying — see "Deploying" below)_
+- **Code:** [github.com/Surya-github-cloud/filesure-cin-checker](https://github.com/Surya-github-cloud/filesure-cin-checker) — plain HTML, CSS and JavaScript; no build step, no dependencies
 - **Design:** uses FileSure's design tokens, Geist / Geist Mono fonts and logo, copied into `tokens.css` and `assets/`
 
 > Independent project. Not an official FileSure or MCA service.
@@ -43,6 +43,8 @@ npm test           # 46 unit tests, no dependencies
 1. Paste codes into the left panel (or press **Try an example** for a prepared list of 11 lines, also reachable at `/#example`).
 2. Read the results on the right (or below, on a phone). Each card shows a status badge, the coloured block strip, a plain-English reading, key facts, errors, a suggestion and small notes.
 3. Click **Use this** to apply a suggested fix, **Copy valid** to copy every valid code, or **Download CSV** for the full table.
+
+**Deploying (Vercel):** import the GitHub repository at [vercel.com/new](https://vercel.com/new) — no framework, no build command, no output directory; Vercel serves the repository root as static files. From a terminal where Vercel CLI is logged in, `vercel --prod` from this folder does the same.
 
 ---
 
@@ -246,7 +248,7 @@ More detail, including the full conversation, is in [`ai-chats/`](ai-chats/READM
 
 ## Submission checklist
 
-- [x] Live link, public, no sign-in — _(Vercel URL added after deployment)_
-- [x] Public GitHub repository with all code and `index.html` at the root
+- [ ] Live link, public, no sign-in — Vercel URL to be added at the top once deployed
+- [x] Public GitHub repository with all code and `index.html` at the root — [Surya-github-cloud/filesure-cin-checker](https://github.com/Surya-github-cloud/filesure-cin-checker)
 - [ ] Real, unedited AI chat exports (share links **and** Markdown files) in [`ai-chats/`](ai-chats/README.md)
 - [ ] 5–10 minute unscripted video: screen + camera, using the tool, explaining the build and the AI corrections above
