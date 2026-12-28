@@ -1,0 +1,4 @@
+# Keep text files LF in the repository, whatever the OS.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

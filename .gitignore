@@ -1,0 +1,13 @@
+# Dependencies (none are used by the project; kept for safety)
+node_modules/
+
+# Vercel
+.vercel/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

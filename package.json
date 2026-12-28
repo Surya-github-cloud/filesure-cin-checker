@@ -1,0 +1,11 @@
+{
+  "name": "filesure-cin-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste a list of CINs and LLPINs, get each one decoded and checked in your browser.",
+  "scripts": {
+    "test": "node --test tests/checker.test.js",
+    "start": "node scripts/serve.mjs"
+  }
+}
