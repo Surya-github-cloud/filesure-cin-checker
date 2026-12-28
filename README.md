@@ -4,7 +4,7 @@ Paste a list of Corporate Identity Numbers (CINs) and LLP Identification Numbers
 
 Built as the FileSure AI Builder Internship take-home project, designed as if it were going live on filesure.in.
 
-- **Live:** [filesure-cin-checker-zeta-seven.vercel.app](https://filesure-cin-checker-zeta-seven.vercel.app/) — public, no sign-in
+- **Live:** [filesure-cin-checker-zeta-seven.vercel.app](https://filesure-cin-checker-lwcyspvz4-surya-github-clouds-projects.vercel.app/) — public, no sign-in
 - **Code:** [github.com/Surya-github-cloud/filesure-cin-checker](https://github.com/Surya-github-cloud/filesure-cin-checker) — plain HTML, CSS and JavaScript; no build step, no dependencies
 - **Design:** uses FileSure's design tokens, Geist / Geist Mono fonts and logo, copied into `tokens.css` and `assets/`
 
