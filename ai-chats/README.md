@@ -11,8 +11,8 @@ Exports are produced by a chat-export browser extension (or the tool's own expor
 
 | # | Tool / model | What the chat was used for | Share link | Markdown file |
 |---|---|---|---|---|
-| 1 | _add tool / model_ | _add a one-line description_ | _add share link_ | `01-<name>.md` |
-| 2 | _add tool / model_ | _add a one-line description_ | _add share link_ | `02-<name>.md` |
+| 1 | OpenCode (exported session) | Project research, planning, building the CIN/LLPIN checker, tests, UI/UX, dark mode, upload, chatbot, mobile fixes, and deploy | (share link to be added) | `01-filesure-project-page-explained.md` |
+| 2 | Web chat (exported Markdown) | Project brief analysis, company research, and ideas for making the checker useful and submission-ready | (share link to be added) | `02-chat-export-2026-12-30.md` |
 
 ## How the exports are made
 
